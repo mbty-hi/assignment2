@@ -139,8 +139,20 @@ def my_add_x_zero_is_x : ∀x, my_add x Zero = x := by
    of our inductive type. In the case of `MyNat`, there are two of those: `Zero` and `Succ`. `Succ`
    is somewhat special in that it takes an argument that is of type `MyNat` itself. In each branch,
    the induction tactic provides an induction hypothesis per constructor argument that is of the
-   same type as the .
- -/
+   same type as the initial object. -/
+
+-- Your turn:
+def my_add_succ:
+  ∀(n m: MyNat), my_add n (Succ m) = Succ (my_add n m)
+:= by
+  sorry -- remove this line and write a proof instead!
+
+-- This one is a bit trickier. You will need to use the `rw` tactic (see cheatsheet) with
+-- `my_add_x_zero_is_x` and `my_add_succ`.
+def my_add_comm:
+  ∀(n m: MyNat), my_add n m = my_add m n
+:= by
+  sorry -- remove this line and write a proof instead!
 
 /- Induction will feature prominently in the rest of this course. Indeed, we can define the syntax
    of propositional or predicate logic via inductive types, and we actually already discussed
