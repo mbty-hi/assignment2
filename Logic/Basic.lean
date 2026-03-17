@@ -316,7 +316,7 @@ section Exercise₁
     | _ => sorry -- TODO handle the other constructors. Most look very similar to the above.
 end Exercise₁
 
--- Onto predicate logic!
+-- On to predicate logic!
 structure PredStructure (A: Type) where
   relations: List ((arity: ℕ) ×' ((l: List A) → (l.length = arity) → Bool))
   functions: List ((arity: ℕ) ×' ((l: List A) → (l.length = arity) → A))
